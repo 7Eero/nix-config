@@ -13,19 +13,28 @@ Modular Flake-based Home Manager and system configuration for Arch Linux and Nix
 ├── dotfiles/                       # Raw dotfiles symlinked by Home Manager
 │   ├── DankMaterialShell/
 │   │   └── settings.json
+│   ├── easyeffects/
+│   ├── fastfetch/
+│   ├── Kvantum/
 │   └── niri/
 │       └── config.kdl
 ├── modules/
+│   ├── theme/
+│   │   └── stylix.nix              # Stylix theming across shell, apps, and desktop
 │   └── home/
 │       ├── core/                   # Base configuration shared across all hosts
 │       │   ├── default.nix         # User identity, state version, unfree config
 │       │   ├── packages.nix        # Core CLI utilities (ripgrep, eza, btop, fzf, etc.)
 │       │   ├── session.nix         # Environment variables & systemd login service
-│       │   └── git.nix
+│       │   ├── git.nix
+│       │   ├── jj.nix              # Jujutsu VCS integration
+│       │   ├── btop.nix
+│       │   └── fastfetch.nix
 │       ├── shell/
 │       │   ├── default.nix
-│       │   ├── zsh.nix             # Zsh + Aphrodite prompt, aliases, plugins, fzf
-│       │   └── bash.nix            # Bash interactive fallback to Zsh
+│       │   ├── zsh.nix             # Zsh prompt (git status, jj fallback), aliases, plugins, fzf
+│       │   ├── bash.nix            # Bash interactive fallback to Zsh
+│       │   └── direnv.nix
 │       ├── terminal/
 │       │   └── alacritty.nix
 │       ├── gaming/
@@ -37,20 +46,22 @@ Modular Flake-based Home Manager and system configuration for Arch Linux and Nix
 │       └── desktop/
 │           ├── default.nix
 │           ├── niri.nix            # Niri compositor config & DankMaterialShell setup
-│           ├── theme.nix           # Cursor (Bibata), GTK theme, and dconf settings
+│           ├── hypr.nix            # Hyprland setup (present but not imported)
 │           ├── audio.nix           # EasyEffects presets and daemon service
 │           ├── media.nix           # MPV configuration
-│           ├── qt.nix              # Kvantum and Qt styling
 │           └── apps/
 │               ├── default.nix
 │               ├── browsers.nix    # Firefox, Brave Origin, Tor Browser
-│               ├── communication.nix # Vesktop, Signal, Element, Cinny, Thunderbird, Zoom
+│               ├── communication.nix # Vesktop & Thunderbird (Signal, Element, Cinny, Zoom commented out)
 │               ├── multimedia.nix  # OBS Studio (PipeWire), Spotify, Kdenlive, Audacity, Komikku
 │               ├── productivity.nix # Obsidian, Zotero, OnlyOffice, KeePassXC, Nextcloud, Thunar
-│               └── development.nix # VS Code, Antigravity IDE, AppImage runner, nixd
+│               ├── development.nix # VS Code, Antigravity IDE, AppImage runner, nixd
+│               ├── zed.nix           # Zed editor
+│               ├── llm-agents.nix    # LLM agent CLIs via llm-agents.nix
+│               └── kdeconnect.nix    # KDE Connect
 └── hosts/
     ├── arch/
-    │   └── default.nix             # Arch profile (genericLinux, native Alacritty)
+    │   └── default.nix             # Arch Linux profile (genericLinux, nh helper)
     ├── nixos-btw/
     │   ├── default.nix             # NixOS Laptop Home Manager profile (Core + Desktop + Gaming)
     │   └── system/
@@ -73,7 +84,14 @@ mkdir -p ~/.config/nix
 echo "experimental-features = nix-command flakes" >> ~/.config/nix/nix.conf
 ```
 
-### 2. Fresh NixOS Install
+### 2. Arch Linux (Home Manager standalone)
+```bash
+nix-shell -p git home-manager
+git clone https://github.com/7Eero/nix-config.git ~/.config/nix-config
+home-manager switch --flake ~/.config/nix-config#eero@archlinux
+```
+
+### 3. Fresh NixOS Install
 ```bash
 nix-shell -p git
 git clone https://github.com/7Eero/nix-config.git ~/.config/nix-config && cd ~/.config/nix-config
@@ -92,8 +110,12 @@ sudo nixos-rebuild switch --flake .#nixos
 # NixOS System Rebuild
 sudo nixos-rebuild switch --flake ~/.config/nix-config
 
-# Home Manager (Standalone)
+# Home Manager on NixOS
 home-manager switch --flake ~/.config/nix-config#eero@nixos
+
+# Home Manager on Arch Linux (or via nh)
+home-manager switch --flake ~/.config/nix-config#eero@archlinux
+nh home switch
 ```
 
 ### Maintenance
