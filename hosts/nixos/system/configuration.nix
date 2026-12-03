@@ -178,6 +178,7 @@
   # Mounting & file manager support (udisks2, gvfs) and Thunar
   services.udisks2.enable = true;
   services.gvfs.enable = true;
+  services.tumbler.enable = true;
   programs.thunar = {
     enable = true;
     plugins = with pkgs; [
@@ -220,7 +221,7 @@
     isNormalUser = true;
     description = "eero";
     extraGroups = [ "networkmanager" "wheel" ];
-    packages = with pkgs; [];
+    packages = [ ];
   };
 
   home-manager = {
@@ -319,6 +320,7 @@
     temurin-bin-21
     temurin-bin-17
     temurin-bin-8
+    ffmpegthumbnailer # video thumbnails for tumbler/Thunar
   ];
 
   system.stateVersion = "26.05";
