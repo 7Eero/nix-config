@@ -2,7 +2,7 @@
 
 {
   # Console emulators and retro gaming platforms
-  home.packages = with pkgs; [
+  home.packages = [
   #  rpcs3
   ];
 }

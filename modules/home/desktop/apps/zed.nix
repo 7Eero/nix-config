@@ -10,13 +10,13 @@
         "Nix" = {
           language_servers = [ "nixd" "!nil" ];
         };
-        lsp = {
-              nix = {
-                binary = {
-                  path_lookup = true;
-                };
-              };
-            };
+      };
+      lsp = {
+        nixd = {
+          binary = {
+            path = "${pkgs.nixd}/bin/nixd";
+          };
+        };
       };
     };
   };

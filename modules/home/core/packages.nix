@@ -30,5 +30,7 @@ in
     devenv
     tmux
     unzip
+    glow
+    nixd
   ];
 }

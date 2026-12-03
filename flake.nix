@@ -47,6 +47,7 @@
     in rec {
       packages.${system} = {
         inherit (kopuz.packages.${system}) kopuz;
+        default = kopuz.packages.${system}.kopuz;
       };
 
       nixosConfigurations = {

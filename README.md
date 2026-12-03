@@ -20,20 +20,20 @@ Modular Flake-based Home Manager and system configuration for Arch Linux and Nix
 │       └── config.kdl
 ├── modules/
 │   ├── theme/
-│   │   └── stylix.nix              # Stylix theming across shell, apps, and desktop
+│   │   └── stylix.nix
 │   └── home/
 │       ├── core/                   # Base configuration shared across all hosts
 │       │   ├── default.nix         # User identity, state version, unfree config
 │       │   ├── packages.nix        # Core CLI utilities (ripgrep, eza, btop, fzf, etc.)
 │       │   ├── session.nix         # Environment variables & systemd login service
 │       │   ├── git.nix
-│       │   ├── jj.nix              # Jujutsu VCS integration
+│       │   ├── jj.nix
 │       │   ├── btop.nix
 │       │   └── fastfetch.nix
 │       ├── shell/
 │       │   ├── default.nix
-│       │   ├── zsh.nix             # Zsh prompt (git status, jj fallback), aliases, plugins, fzf
-│       │   ├── bash.nix            # Bash interactive fallback to Zsh
+│       │   ├── zsh.nix
+│       │   ├── bash.nix
 │       │   └── direnv.nix
 │       ├── terminal/
 │       │   └── alacritty.nix
@@ -42,7 +42,7 @@ Modular Flake-based Home Manager and system configuration for Arch Linux and Nix
 │       │   ├── mangohud.nix
 │       │   ├── steam.nix           # Steam, Gamescope, Gamemode, & Protontricks
 │       │   ├── launchers.nix       # Lutris, Prism Launcher, RuneLite, Wine, Piper
-│       │   └── emulators.nix       # RetroArch & RPCS3
+│       │   └── emulators.nix
 │       └── desktop/
 │           ├── default.nix
 │           ├── niri.nix            # Niri compositor config & DankMaterialShell setup
@@ -55,7 +55,7 @@ Modular Flake-based Home Manager and system configuration for Arch Linux and Nix
 │               ├── communication.nix # Vesktop & Thunderbird (Signal, Element, Cinny, Zoom commented out)
 │               ├── multimedia.nix  # OBS Studio (PipeWire), Spotify, Kdenlive, Audacity, Komikku
 │               ├── productivity.nix # Obsidian, Zotero, OnlyOffice, KeePassXC, Nextcloud, Thunar
-│               ├── development.nix # VS Code, Antigravity IDE, AppImage runner, nixd
+│               ├── development.nix # VS Code, AppImage runner, nixd
 │               ├── zed.nix           # Zed editor
 │               ├── llm-agents.nix    # LLM agent CLIs via llm-agents.nix
 │               └── kdeconnect.nix    # KDE Connect
